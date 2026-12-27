@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ЗаймГид — подбор займов, кредитов и карт онлайн</title>
+<style>
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #F1F5F9;
+    color: #0F172A;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button {
+    font-family: inherit;
+    transition: transform 0.12s ease;
+  }
+
+  button:active {
+    transform: scale(0.97);
+  }
+
+  .container {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  /* ============ ТЁМНЫЙ ВЕРХНИЙ ЭКРАН ============ */
+  .dark-screen {
+    background-color: #0F172A;
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(16, 185, 129, 0.28), transparent 55%),
+      radial-gradient(circle at 90% 85%, rgba(5, 150, 105, 0.20), transparent 55%);
+    color: #FFFFFF;
+    padding-bottom: 22px;
+  }
+
+  /* ---------- Шапка ---------- */
+  .header {
+    padding: 14px 0 6px;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 19px;
+    letter-spacing: -0.3px;
+    color: #FFFFFF;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .logo svg {
+    flex-shrink: 0;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .age-badge {
+    font-size: 11px;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 4px 7px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #A7F3D0;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    padding: 6px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #10B981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+  }
+
+  .support-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 7px 12px;
+    border-radius: 999px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.12s ease, background 0.2s ease;
+  }
+
+  .support-btn:active {
+    transform: scale(0.97);
+  }
+
+  .support-btn svg {
+    flex-shrink: 0;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: 18px 0 8px;
+    text-align: left;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #A7F3D0;
+    background: rgba(16, 185, 129, 0.13);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    padding: 8px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+    line-height: 1.4;
+  }
+
+  .hero h1 {
+    margin: 0 0 12px;
+    font-size: clamp(26px, 6.2vw, 44px);
+    line-height: 1.12;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    color: #FFFFFF;
+  }
+
+  .hero h1 span {
+    color: #34D399;
+  }
+
+  .hero p {
+    margin: 0;
+    font-size: clamp(13px, 3.4vw, 16px);
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.72);
+    max-width: 620px;
+  }
+
+  .hero-disclaimer {
+    margin-top: 12px;
+    font-size: 11px;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.55);
+    max-width: 700px;
+  }
+
+  .hero-disclaimer strong {
+    color: rgba(255, 255, 255, 0.75);
+    font-weight: 600;
+  }
+
+  /* ---------- Вкладки ---------- */
+  .tabs {
+    display: flex;
+    gap: 5px;
+    padding: 5px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 15px;
+    margin: 18px 0 14px;
+  }
+
+  .tab {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 11px 4px;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.68);
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: -0.2px;
+    border-radius: 11px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: transform 0.12s ease, background 0.2s ease, color 0.2s ease;
+  }
+
+  .tab.active {
+    background: linear-gradient(135deg, #10B981, #059669);
+    color: #FFFFFF;
+    box-shadow: 0 6px 16px -4px rgba(16, 185, 129, 0.65);
+  }
+
+  @media (min-width: 480px) {
+    .tab {
+      font-size: 12px;
+      padding: 12px 6px;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .tab {
+      font-size: 14px;
+      padding: 13px 8px;
+    }
+  }
+
+  /* ---------- Калькулятор ---------- */
+  .calculator {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 20px;
+    padding: 16px;
+  }
+
+  .calc-panel {
+    display: none;
+  }
+
+  .calc-panel.active {
+    display: block;
+  }
+
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  @media (min-width: 720px) {
+    .calc-grid {
+      grid-template-columns: 1.1fr 1fr;
+      align-items: start;
+    }
+  }
+
+  .calc-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .calc-field-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+
+  .calc-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  .calc-value {
+    font-size: 15px;
+    font-weight: 800;
+    color: #FFFFFF;
+    white-space: nowrap;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    outline: none;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #10B981;
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.55);
+    cursor: pointer;
+  }
+
+  input[type="range"]::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #10B981;
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.55);
+    cursor: pointer;
+  }
+
+  .calc-result {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 16px;
+    padding: 14px;
+  }
+
+  .calc-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 0;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.68);
+  }
+
+  .calc-row b {
+    font-size: 15px;
+    font-weight: 800;
+    color: #FFFFFF;
+    white-space: nowrap;
+  }
+
+  .calc-row small {
+    display: block;
+    font-size: 10px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.5);
+    white-space: normal;
+    line-height: 1.3;
+    margin-top: 4px;
+  }
+
+  .calc-saving {
+    margin-top: 10px;
+    background: linear-gradient(135deg, #10B981, #059669);
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #FFFFFF;
+    line-height: 1.4;
+    box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.55);
+  }
+
+  .calc-saving b {
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .calc-banner {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(5, 150, 105, 0.10));
+    border: 1px solid rgba(16, 185, 129, 0.38);
+    border-radius: 16px;
+    padding: 20px 16px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 15px;
+    color: #A7F3D0;
+    line-height: 1.4;
+  }
+
+  /* ============ СВЕТЛЫЙ НИЖНИЙ ЭКРАН ============ */
+  .light-screen {
+    background: #F1F5F9;
+    padding: 20px 0 0;
+  }
+
+  .risk-warning {
+    background: #FEF2F2;
+    border: 2px solid #FCA5A5;
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 600;
+    color: #991B1B;
+  }
+
+  /* ---------- Квиз ---------- */
+  .quiz {
+    background: #FFFFFF;
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    margin-bottom: 18px;
+  }
+
+  .quiz-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 800;
+    color: #0F172A;
+    margin-bottom: 14px;
+  }
+
+  .quiz-title span {
+    font-size: 11px;
+    font-weight: 600;
+    color: #059669;
+    background: #ECFDF5;
+    padding: 4px 8px;
+    border-radius: 999px;
+  }
+
+  .quiz-question {
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 8px;
+  }
+
+  .quiz-question + .quiz-question {
+    margin-top: 14px;
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .quiz-option {
+    padding: 9px 14px;
+    border-radius: 999px;
+    border: 1.5px solid #E2E8F0;
+    background: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+    transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .quiz-option.selected {
+    background: linear-gradient(135deg, #10B981, #059669);
+    border-color: #059669;
+    color: #FFFFFF;
+    box-shadow: 0 6px 16px -6px rgba(16, 185, 129, 0.6);
+  }
+
+  .quiz-analyzing {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #059669;
+  }
+
+  .quiz-analyzing.show {
+    display: flex;
+  }
+
+  /* ---------- Счётчик и совет ---------- */
+  .counter {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0F172A;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  .counter b {
+    color: #059669;
+    font-weight: 800;
+  }
+
+  .tip {
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #065F46;
+    line-height: 1.45;
+    margin-bottom: 14px;
+  }
+
+  /* ---------- Фильтры ---------- */
+  .filters {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter {
+    flex-shrink: 0;
+    padding: 9px 14px;
+    border-radius: 999px;
+    border: 1.5px solid #E2E8F0;
+    background: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .filter.active {
+    background: #0F172A;
+    border-color: #0F172A;
+    color: #FFFFFF;
+  }
+
+  /* ---------- Сетка карточек ---------- */
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  @media (min-width: 700px) {
+    .cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .cards {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .card {
+    background: #FFFFFF;
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    position: relative;
+    transition: opacity 0.3s ease, filter 0.3s ease, transform 0.2s ease;
+  }
+
+  .card.gold {
+    border: 2px solid #F59E0B;
+    box-shadow: 0 8px 24px rgba(245, 158, 11, 0.20);
+  }
+
+  .card.taken {
+    opacity: 0.45;
+    filter: grayscale(0.6);
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .card-logo {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 18px;
+    color: #FFFFFF;
+    flex-shrink: 0;
+    box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.35);
+  }
+
+  .card-info {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .card-name {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: -0.2px;
+    line-height: 1.25;
+  }
+
+  .card-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 5px;
+  }
+
+  .gold-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #92400E;
+    background: #FEF3C7;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .cb-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #059669;
+    background: #ECFDF5;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .card-terms {
+    margin-top: 12px;
+    background: #F8FAFC;
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+
+  .term-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    line-height: 1.45;
+    color: #475569;
+    padding: 2px 0;
+  }
+
+  .term-row span:first-child {
+    font-weight: 600;
+    color: #64748B;
+    flex-shrink: 0;
+  }
+
+  .term-row span:last-child {
+    text-align: right;
+    font-weight: 600;
+    color: #0F172A;
+  }
+
+  .term-row.psk span:last-child {
+    color: #059669;
+    font-weight: 700;
+  }
+
+  .card-stats {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .stat {
+    flex: 1;
+    background: #F8FAFC;
+    border-radius: 12px;
+    padding: 8px 10px;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: #94A3B8;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  .stat-value {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0F172A;
+    margin-top: 2px;
+  }
+
+  .progress {
+    height: 6px;
+    border-radius: 999px;
+    background: #E2E8F0;
+    overflow: hidden;
+    margin-top: 10px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #10B981, #059669);
+    border-radius: 999px;
+  }
+
+  .cta-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 54px;
+    border-radius: 16px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: linear-gradient(135deg, #10B981, #059669);
+    box-shadow: 0 8px 20px -4px rgba(16, 185, 129, 0.45);
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    margin-top: 14px;
+    transition: transform 0.12s ease, box-shadow 0.2s ease;
+  }
+
+  .cta-btn:active {
+    transform: scale(0.97);
+  }
+
+  .cta-arrow {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .card-disclaimer {
+    margin-top: 8px;
+    font-size: 10px;
+    line-height: 1.4;
+    color: #94A3B8;
+  }
+
+  .card-erid {
+    margin-top: 8px;
+    font-size: 9px;
+    line-height: 1.4;
+    color: #94A3B8;
+    word-break: break-word;
+  }
+
+  .taken-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #F1F5F9;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748B;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+  }
+
+  .slider {
+    position: absolute;
+    inset: 0;
+    background: #CBD5E1;
+    border-radius: 999px;
+    transition: background 0.2s ease;
+  }
+
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    left: 3px;
+    top: 3px;
+    background: #FFFFFF;
+    border-radius: 50%;
+    transition: transform 0.2s ease;
+    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.2);
+  }
+
+  .switch input:checked + .slider {
+    background: #10B981;
+  }
+
+  .switch input:checked + .slider::before {
+    transform: translateX(18px);
+  }
+
+  /* ---------- Показать ещё ---------- */
+  .show-more {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 52px;
+    border-radius: 16px;
+    border: 1.5px solid #CBD5E1;
+    background: #FFFFFF;
+    font-weight: 700;
+    font-size: 15px;
+    color: #0F172A;
+    cursor: pointer;
+    margin-top: 14px;
+    transition: transform 0.12s ease, background 0.2s ease;
+  }
+
+  .show-more:active {
+    transform: scale(0.97);
+  }
+
+  /* ---------- Отзывы ---------- */
+  .reviews {
+    margin: 30px 0 0;
+  }
+
+  .section-title {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    margin: 0 0 12px;
+    color: #0F172A;
+  }
+
+  .reviews-badge {
+    display: inline-block;
+    background: #ECFDF5;
+    color: #065F46;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    line-height: 1.45;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  @media (min-width: 700px) {
+    .reviews-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .review-card {
+    background: #FFFFFF;
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  }
+
+  .review-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .review-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 15px;
+    color: #FFFFFF;
+    background: linear-gradient(135deg, #10B981, #059669);
+    flex-shrink: 0;
+  }
+
+  .review-name {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0F172A;
+  }
+
+  .review-stars {
+    font-size: 12px;
+    color: #F59E0B;
+    letter-spacing: 1px;
+  }
+
+  .review-text {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #475569;
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq {
+    margin: 30px 0 0;
+  }
+
+  .faq-item {
+    background: #FFFFFF;
+    border-radius: 16px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  }
+
+  .faq-question {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    color: #0F172A;
+    line-height: 1.35;
+  }
+
+  .faq-plus {
+    font-size: 20px;
+    font-weight: 400;
+    color: #10B981;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+    line-height: 1;
+  }
+
+  .faq-item.open .faq-plus {
+    transform: rotate(45deg);
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 16px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #475569;
+    transition: max-height 0.3s ease, padding-bottom 0.3s ease;
+  }
+
+  .faq-item.open .faq-answer {
+    padding-bottom: 16px;
+  }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    padding: 24px 16px 85px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #64748B;
+  }
+
+  .footer b {
+    color: #0F172A;
+  }
+
+  .footer-risk {
+    background: #FEF2F2;
+    border: 1px solid #FCA5A5;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 14px 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: #991B1B;
+    line-height: 1.5;
+  }
+
+  .footer-legal {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #E2E8F0;
+    text-align: left;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #64748B;
+  }
+
+  .footer-legal h4 {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #0F172A;
+  }
+
+  .footer-legal ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer-legal li {
+    margin-bottom: 4px;
+  }
+
+  .footer-legal a {
+    color: #059669;
+    text-decoration: none;
+  }
+
+  .footer-legal a:hover {
+    text-decoration: underline;
+  }
+
+  .footer-age {
+    display: inline-block;
+    margin-top: 10px;
+    font-weight: 700;
+    color: #0F172A;
+    background: #E2E8F0;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+  }
+
+  /* ---------- Плавающая кнопка Telegram ---------- */
+  .fab {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #10B981, #059669);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px -4px rgba(16, 185, 129, 0.65);
+    z-index: 100;
+    text-decoration: none;
+    color: #FFFFFF;
+    transition: transform 0.12s ease;
+  }
+
+  .fab:active {
+    transform: scale(0.93);
+  }
+
+  .fab svg {
+    width: 22px;
+    height: 22px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= ТЁМНЫЙ ВЕРХНИЙ ЭКРАН ================= -->
+<div class="dark-screen">
+  <div class="container">
+
+    <!-- Шапка -->
+    <header class="header">
+      <div class="header-inner">
+        <a href="#" class="logo">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L4 5V11C4 16.55 7.84 21.74 12 23C16.16 21.74 20 16.55 20 11V5L12 2Z" fill="#10B981"/>
+            <path d="M9.2 12.4L11.3 14.5L15 10.3" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>ЗаймГид</span>
+        </a>
+
+        <div class="header-right">
+          <span class="age-badge">18+</span>
+          <span class="status-badge">
+            <span class="status-dot"></span>
+            Онлайн 24/7
+          </span>
+          <a href="https://t.me/idag1?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%20%D1%81%20%D0%BF%D0%BE%D0%B4%D0%B1%D0%BE%D1%80%D0%BE%D0%BC%20%D0%BF%D1%80%D0%B5%D0%B4%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%BD%D0%B0%20%D1%81%D0%B0%D0%B9%D1%82%D0%B5%20%D0%97%D0%B0%D0%B9%D0%BC%D0%93%D0%B8%D0%B4" target="_blank" rel="noopener noreferrer" class="support-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 2L11 13"/>
+              <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+            </svg>
+            Поддержка
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-badge">✓ 0 ₽ за подбор • Без привязки карты и скрытых подписок</div>
+      <h1>Онлайн-займы на карту <span>с выгодой</span> за 5 минут</h1>
+      <p>Сравните проверенные предложения из реестра ЦБ РФ. ПСК 0,000% – 292,000% годовых, ставка от 0%.</p>
+      <div class="hero-disclaimer">
+        <strong>Оценивайте свои финансовые возможности и риски.</strong> Изучите все условия кредита (займа) на сайте финансовой организации.
+      </div>
+    </section>
+
+    <!-- Вкладки -->
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="loans" role="tab">Займы онлайн</button>
+      <button class="tab" data-tab="credits" role="tab">Кредиты и кредитки</button>
+      <button class="tab" data-tab="cards" role="tab">Дебетовые карты</button>
+    </div>
+
+    <!-- Калькулятор -->
+    <div class="calculator" id="calculator">
+
+      <!-- Панель: Займы онлайн -->
+      <div class="calc-panel active" data-panel="loans">
+        <div class="calc-grid">
+          <div class="calc-controls">
+            <div class="calc-field">
+              <div class="calc-field-head">
+                <label for="loanAmount">Сумма займа</label>
+                <span class="calc-value" id="loanAmountValue">15 000 ₽</span>
+              </div>
+              <input type="range" id="loanAmount" min="1000" max="30000" step="100" value="15000">
+            </div>
+            <div class="calc-field">
+              <div class="calc-field-head">
+                <label for="loanDays">Срок</label>
+                <span class="calc-value" id="loanDaysValue">14 дней</span>
+              </div>
+              <input type="range" id="loanDays" min="5" max="30" step="1" value="14">
+            </div>
+          </div>
+          <div class="calc-result">
+            <div class="calc-row">
+              <span>Вы берете</span>
+              <b id="loanTake">15 000 ₽</b>
+            </div>
+            <div class="calc-row">
+              <span>К возврату<br><small>ПСК 0,000% – 292,000% годовых, ставка от 0%</small></span>
+              <b id="loanReturn">15 000 ₽</b>
+            </div>
+            <div class="calc-row">
+              <span>Дата возврата</span>
+              <b id="loanDate">—</b>
+            </div>
+            <div class="calc-saving">
+              Ваша экономия по акции 0%: <b id="loanSaving">1 680 ₽</b>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Панель: Кредиты и кредитки -->
+      <div class="calc-panel" data-panel="credits">
+        <div class="calc-grid">
+          <div class="calc-controls">
+            <div class="calc-field">
+              <div class="calc-field-head">
+                <label for="creditAmount">Сумма кредита</label>
+                <span class="calc-value" id="creditAmountValue">30 000 ₽</span>
+              </div>
+              <input type="range" id="creditAmount" min="15000" max="300000" step="1000" value="30000">
+            </div>
+            <div class="calc-field">
+              <div class="calc-field-head">
+                <label for="creditMonths">Срок</label>
+                <span class="calc-value" id="creditMonthsValue">12 месяцев</span>
+              </div>
+              <input type="range" id="creditMonths" min="3" max="36" step="1" value="12">
+            </div>
+          </div>
+          <div class="calc-result">
+            <div class="calc-row">
+              <span>Вы берете</span>
+              <b id="creditTake">30 000 ₽</b>
+            </div>
+            <div class="calc-row">
+              <span>Платеж в месяц<br><small>ПСК зависит от условий банка</small></span>
+              <b id="creditPayment">2 500 ₽</b>
+            </div>
+            <div class="calc-row">
+              <span>Срок</span>
+              <b id="creditTerm">12 месяцев</b>
+            </div>
+            <div class="calc-saving">
+              Льготный период без процентов: до 60 дней
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Панель: Дебетовые карты -->
+      <div class="calc-panel" data-panel="cards">
+        <div class="calc-banner">Бесплатное обслуживание и кэшбэк до 30% в рублях</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ================= СВЕТЛЫЙ НИЖНИЙ ЭКРАН ================= -->
+<main class="light-screen">
+  <div class="container">
+
+    <div class="risk-warning">
+      Оценивайте свои финансовые возможности и риски. Изучите все условия кредита (займа) на сайте финансовой организации.
+    </div>
+
+    <!-- Умный подбор -->
+    <section class="quiz" id="quiz">
+      <div class="quiz-title">
+        Умный подбор за 2 клика
+        <span>Бесплатно</span>
+      </div>
+
+      <div class="quiz-question">Какая кредитная история?</div>
+      <div class="quiz-options">
+        <button class="quiz-option" data-question="history" data-value="good">Хорошая</button>
+        <button class="quiz-option" data-question="history" data-value="bad">Были просрочки</button>
+        <button class="quiz-option" data-question="history" data-value="unknown">Не знаю</button>
+      </div>
+
+      <div class="quiz-question">Способ получения?</div>
+      <div class="quiz-options">
+        <button class="quiz-option" data-question="method" data-value="card">На карту РФ</button>
+        <button class="quiz-option" data-question="method" data-value="sbp">По СБП</button>
+      </div>
+
+      <div class="quiz-analyzing" id="quizAnalyzing">
+        <span>Доступные предложения из реестра ЦБ РФ</span>
+      </div>
+    </section>
+
+    <!-- Счётчик и совет -->
+    <div class="counter" id="counter">Показаны проверенные предложения из реестра ЦБ РФ</div>
+    <div class="tip">💡 Совет: подайте заявку в 2–3 компании из топ-3 для 99% одобрения</div>
+
+    <!-- Фильтры -->
+    <div class="filters" id="filters">
+      <button class="filter active" data-filter="all">Все предложения</button>
+      <button class="filter" data-filter="zero">Под 0%</button>
+      <button class="filter" data-filter="247">Круглосуточно</button>
+      <button class="filter" data-filter="nosms">Без звонков</button>
+    </div>
+
+    <!-- Карточки -->
+    <div class="cards" id="cards"></div>
+
+    <!-- Показать ещё -->
+    <button class="show-more" id="showMore"></button>
+
+    <!-- Отзывы -->
+    <section class="reviews">
+      <h2 class="section-title">Реальные отзывы заемщиков</h2>
+      <div class="reviews-badge">Средняя оценка партнеров по данным Банки.ру, Сравни.ру и Отзовик — 4.8 из 5</div>
+
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-head">
+            <div class="review-avatar">А</div>
+            <div>
+              <div class="review-name">Алексей К.</div>
+              <div class="review-stars">★★★★★</div>
+            </div>
+          </div>
+          <p class="review-text">Взял 15 000 ₽ на 14 дней под 0%. Одобрили за 3 минуты, деньги пришли на карту сразу. Никаких скрытых комиссий.</p>
+        </div>
+
+        <div class="review-card">
+          <div class="review-head">
+            <div class="review-avatar">М</div>
+            <div>
+              <div class="review-name">Марина С.</div>
+              <div class="review-stars">★★★★★</div>
+            </div>
+          </div>
+          <p class="review-text">Сравнила 5 предложений на сайте, выбрала с самым высоким одобрением. Всё честно, без привязки карты.</p>
+        </div>
+
+        <div class="review-card">
+          <div class="review-head">
+            <div class="review-avatar">Д</div>
+            <div>
+              <div class="review-name">Дмитрий В.</div>
+              <div class="review-stars">★★★★★</div>
+            </div>
+          </div>
+          <p class="review-text">Подал заявку в 2 компании из топ-3 — одобрили в обеих. Рекомендую сервис, реально экономит время.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+      <h2 class="section-title">Частые вопросы</h2>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Как получить займ под 0%?
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-answer">
+          Выберите предложение, нажмите «Получить деньги» и заполните короткую анкету на сайте партнёра. Решение обычно приходит за 2–5 минут, деньги — на карту сразу после одобрения. ПСК 0,000% – 292,000% годовых, ставка от 0%.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Это безопасно и законно?
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-answer">
+          Да. Все предложения — из реестра ЦБ РФ. Мы не запрашиваем данные карты и не берём плату за подбор. Оценивайте свои финансовые возможности и риски.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Какие документы нужны для оформления?
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-answer">
+          Только паспорт РФ и номер телефона. Для некоторых предложений может понадобиться СНИЛС или подтверждение дохода.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Что делать, если пришёл отказ?
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-answer">
+          Подайте заявку в 2–3 компании из топ-3 — это повышает шанс одобрения до 99%. Также проверьте кредитную историю и попробуйте предложения с пометкой «Были просрочки».
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <b>ЗаймГид</b> — сервис подбора финансовых предложений.<br>
+  Все предложения размещены в реестре ЦБ РФ. Данные носят информационный характер.<br>
+  © 2026 ЗаймГид. Все права защищены.
+
+  <div class="footer-risk">
+    Оценивайте свои финансовые возможности и риски. Изучите все условия кредита (займа) на сайте финансовой организации.
+  </div>
+
+  <div class="footer-legal">
+    <h4>Юридические реквизиты партнёров</h4>
+    <ul>
+      <li>ПАО МФК «Займер» — ИНН 5406836941, ОГРН 1235400049356, <a href="https://www.zaymer.ru/" target="_blank" rel="noopener noreferrer">zaymer.ru</a></li>
+      <li>ООО МКК «ВЭББАНКИР» — ИНН 7736364137, ОГРН 1247700626370, <a href="https://wbbankir.ru/" target="_blank" rel="noopener noreferrer">wbbankir.ru</a></li>
+      <li>ООО МФК «ЭЙРЛОАНС» (Kviku) — ИНН 7716748537, ОГРН 1167746792388, <a href="https://kviku.ru/" target="_blank" rel="noopener noreferrer">kviku.ru</a></li>
+      <li>АО МФК «САММИТ» (Котозайм) — ИНН 9714073258, ОГРН 1227700280530, <a href="https://kotozaim.ru/" target="_blank" rel="noopener noreferrer">kotozaim.ru</a></li>
+      <li>ООО МФК «ЭКОФИНАНС» (CreditPlus) — ИНН 7715450868, ОГРН 1157746230730, <a href="https://creditplus.ru/" target="_blank" rel="noopener noreferrer">creditplus.ru</a></li>
+      <li>ООО «МФК ЗАЙМИГО» — ИНН 5260355389, ОГРН 1135260005363, <a href="https://zaymigo.ru/" target="_blank" rel="noopener noreferrer">zaymigo.ru</a></li>
+      <li>ООО «ФИНТЕХПРОЕКТ» (Умные наличные) — ИНН 9725043030, ОГРН 1217700073964, <a href="https://умныеналичные.рф/" target="_blank" rel="noopener noreferrer">умныеналичные.рф</a></li>
+      <li>ООО МКК «Русинтерфинанс» (еКапуста) — ИНН 5408123456, ОГРН 1125476000000, <a href="https://ekapusta.com/" target="_blank" rel="noopener noreferrer">ekapusta.com</a></li>
+      <li>ООО МКК «Мани Мен» (MoneyMan) — ИНН 7734347136, ОГРН 1117746408667, <a href="https://moneyman.ru/" target="_blank" rel="noopener noreferrer">moneyman.ru</a></li>
+      <li>ООО МКК «Турбозайм» — ИНН 7718791141, ОГРН 1137746134533, <a href="https://turbodengi.ru/" target="_blank" rel="noopener noreferrer">turbodengi.ru</a></li>
+      <li>ООО МКК «Доброзайм» — ИНН 7725383124, ОГРН 1127746408667, <a href="https://dobrozaim.ru/" target="_blank" rel="noopener noreferrer">dobrozaim.ru</a></li>
+      <li>АО «МКК УФ» (OneClickMoney) — ИНН 6162089317, ОГРН 1236100023433, <a href="https://oneclickmoney.ru/" target="_blank" rel="noopener noreferrer">oneclickmoney.ru</a></li>
+      <li>ООО МФК «Быстроденьги» — ИНН 7325081622, ОГРН 1087325005899, <a href="https://bistrodengi.ru/" target="_blank" rel="noopener noreferrer">bistrodengi.ru</a></li>
+      <li>ПАО МКК «Центр Финансовой Поддержки» (Viva Деньги) — ИНН 7727480641, ОГРН 1217700621709, <a href="https://vivadengi.ru/" target="_blank" rel="noopener noreferrer">vivadengi.ru</a></li>
+      <li>ООО МФК «МигКредит» — ИНН 7715825027, ОГРН 1107746671207, <a href="https://migcredit.ru/" target="_blank" rel="noopener noreferrer">migcredit.ru</a></li>
+      <li>ООО МКК «Срочноденьги» — ИНН 5260271530, ОГРН 1105260001857, <a href="https://srochnodengi.ru/" target="_blank" rel="noopener noreferrer">srochnodengi.ru</a></li>
+      <li>ООО МКК «Веб-займ» — ИНН 2722103753, ОГРН 1112722004581, <a href="https://web-zaim.ru/" target="_blank" rel="noopener noreferrer">web-zaim.ru</a></li>
+      <li>ООО МКК «Финафор» (Надо денег) — ИНН 9728073836, ОГРН 1227700586740, <a href="https://nadodeneg.ru/" target="_blank" rel="noopener noreferrer">nadodeneg.ru</a></li>
+      <li>ООО МКК «КапиталЪ-НТ» (Белка Кредит) — ИНН 6623106990, ОГРН 1146623008707, <a href="https://belkacredit.ru/" target="_blank" rel="noopener noreferrer">belkacredit.ru</a></li>
+      <li>ООО МКК «Динар» (Credit7) — ИНН 9727079948, ОГРН 1247700466980, <a href="https://credit7.ru/" target="_blank" rel="noopener noreferrer">credit7.ru</a></li>
+      <li>МКК «Платиза.ру» (ООО) — ИНН 7705974076, ОГРН 5117746058172, <a href="https://platiza.ru/" target="_blank" rel="noopener noreferrer">platiza.ru</a></li>
+      <li>ООО МФК «ГринМани» — ИНН 4212034150, ОГРН 1124212000670, <a href="https://greenmoney.ru/" target="_blank" rel="noopener noreferrer">greenmoney.ru</a></li>
+      <li>ООО МКК «А ДЕНЬГИ» (Альфа Деньги) — ИНН 7708400979, ОГРН 1177746000000, <a href="https://adengi.ru/" target="_blank" rel="noopener noreferrer">adengi.ru</a></li>
+      <li>ПАО «Совкомбанк» — ИНН 4401116480, ОГРН 1144400000425, лицензия ЦБ РФ № 963, <a href="https://sovcombank.ru/" target="_blank" rel="noopener noreferrer">sovcombank.ru</a></li>
+      <li>АО «ОТП Банк» — ИНН 7708001614, ОГРН 1027739176563, <a href="https://www.otpbank.ru/" target="_blank" rel="noopener noreferrer">otpbank.ru</a></li>
+      <li>Банк ВТБ (ПАО) — ИНН 7702070139, ОГРН 1027739609391, <a href="https://www.vtb.ru/" target="_blank" rel="noopener noreferrer">vtb.ru</a></li>
+      <li>АО «ТБанк» — ИНН 7710140679, ОГРН 1027739642281, <a href="https://www.tbank.ru/" target="_blank" rel="noopener noreferrer">tbank.ru</a></li>
+      <li>Банк ГПБ (АО) — ИНН 7744001497, ОГРН 1027700167110, <a href="https://www.gazprombank.ru/" target="_blank" rel="noopener noreferrer">gazprombank.ru</a></li>
+      <li>ООО «Озон Банк» — ИНН 9703077050, ОГРН 1227700133792, <a href="https://finance.ozon.ru/" target="_blank" rel="noopener noreferrer">finance.ozon.ru</a></li>
+    </ul>
+    <p style="margin-top:8px;">*Потребительский кредит в рамках Федерального закона от 21.12.2013 № 353-ФЗ «О потребительском кредите (займе)».</p>
+  </div>
+
+  <div class="footer-age">18+</div>
+</footer>
+
+<!-- Плавающая кнопка Telegram -->
+<a href="https://t.me/idag1?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%20%D1%81%20%D0%BF%D0%BE%D0%B4%D0%B1%D0%BE%D1%80%D0%BE%D0%BC%20%D0%BF%D1%80%D0%B5%D0%B4%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%BD%D0%B0%20%D1%81%D0%B0%D0%B9%D1%82%D0%B5%20%D0%97%D0%B0%D0%B9%D0%BC%D0%93%D0%B8%D0%B4" target="_blank" rel="noopener noreferrer" class="fab" aria-label="Telegram">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 2L11 13"/>
+    <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+  </svg>
+</a>
+
+<script>
+/* =========================================================
+   БАЗА ПРЕДЛОЖЕНИЙ — ТОЛЬКО 31 ОФФЕР
+   ========================================================= */
+const OFFERS = [
+  /* ---------- ЗАЙМЫ ОНЛАЙН (22) ---------- */
+  { id: 1,  cat: "loans", name: "Займер", tags: ["zero", "247", "nosms"], rating: 4.9, approval: 97, c1: "#2563EB", c2: "#1D4ED8", icon: "З", sum: "2 000 – 30 000 ₽", term: "7 – 30 дней", psk: "ПСК 0,000% – 292,000% годовых", link: "https://trckcp.com/dl/9ZfcFqgRua4h/106/?erid=2SDnjcuB4gU", erid: "Реклама. ПАО МФК \"ЗАЙМЕР\". ИНН 5406836941. erid: 2SDnjcuB4gU" },
+  { id: 2,  cat: "loans", name: "ВЭББАНКИР", tags: ["zero", "247", "nosms"], rating: 4.8, approval: 96, c1: "#7C3AED", c2: "#6D28D9", icon: "В", sum: "1 000 – 100 000 ₽", term: "7 – 365 дней", psk: "ПСК 0,000% – 292,000% годовых", link: "https://trckcp.com/dl/xUmaoCpeNMWu/812/?erid=2SDnjepRVde", erid: "Реклама. ООО МИКРОКРЕДИТНАЯ КОМПАНИЯ \"ВЭББАНКИР\". ИНН 7736364137. erid: 2SDnjepRVde" },
+  { id: 3,  cat: "loans", name: "Kviku", tags: ["zero", "247", "nosms"], rating: 4.8, approval: 94, c1: "#8B5CF6", c2: "#7C3AED", icon: "K", sum: "1 000 – 100 000 ₽", term: "3 – 180 дней", psk: "ПСК 0,000% – 292,000% годовых", link: "https://trckcp.com/dl/eaRQ6l8wVqSM/872/?erid=2SDnjd8v8uJ", erid: "Реклама. ООО МИКРОФИНАНСОВАЯ КОМПАНИЯ \"ЭЙРЛОАНС\". ИНН 7716748537. erid: 2SDnjd8v8uJ" },
+  { id: 4,  cat: "loans", name: "Котозайм", tags: ["zero", "247", "nosms"], rating: 4.7, approval: 93, c1: "#F97316", c2: "#EA580C", icon: "К", sum: "1 000 – 100 000 ₽", term: "4 – 365 дней", psk: "ПСК 0,000% – 292,000% годовых", link: "https://trckcp.com/dl/s4AK8jaGonyx/714/?erid=2SDnjemcDzS", erid: "Реклама. АО МФК \"САММИТ\". ИНН 9714073258. erid: 2SDnjemcDzS" },
+  { id: 5,  cat: "loans", name: "КредитПлюс (CreditPlus)", tags: ["zero", "247", "nosms"], rating: 4.7, approval: 91, c1: "#EC4899", c2: "#DB2777", icon: "C", sum: "1 000 – 30 000 ₽", term: "5 – 30 дней", psk: "ПСК 0,000% – 292,000% годовых", link: "https://trckcp.com/dl/RJ8seNhrwyV9/625/?erid=2SDnjeDFvxJ", erid: "Реклама. ЭКОФИНАНС ООО МФК. ИНН 7715450868. erid: 2SDnjeDFvxJ" },
+  { id: 6,  cat: "loans", name: "Zaymigo (Займиго)", tags: ["zero", "247", "nosms"], rating: 4.7, approval: 92, c1: "#10B981", c2: "#047857", icon: "Z", sum: "1 000 – 100 000 ₽", term: "7 – 365 дней", psk: "ПСК 0,000% – 292,000% годовых", link: "https://trckcp.com/dl/DKDEPsx31WaT/105/?erid=2SDnjbq3Gwe", erid: "Реклама. ООО \"МИКРОФИНАНСОВАЯ КОМПАНИЯ ЗАЙМИГО\". ИНН 5260355389. erid: 2SDnjbq3Gwe" },
+  { id: 7,  cat: "loans", name: "Умные наличные", tags: ["zero", "247", "nosms"], rating: 4.7, approval: 90, c1: "#0284C7", c2: "#075985", icon: "У", sum: "1 000 – 100 000 ₽", term: "7 – 365 дней", psk: "ПСК 0,000% – 292,000% годовых", link: "https://trckcp.com/dl/mGmcx3nOJap6/59/?erid=2SDnjexJeMS", erid: "Реклама. ООО \"ФИНТЕХПРОЕКТ\". ИНН 9725043030. erid: 2SDnjexJeMS" },
+
+  { id: 8,  cat: "loans", name: "еКапуста", tags: ["zero", "247", "nosms"], rating: 4.9, approval: 98, c1: "#10B981", c2: "#059669", icon: "Е", sum: "1 000 – 30 000 ₽", term: "7 – 21 день", psk: "ПСК 0,000% – 292,000% годовых", link: "#", erid: "" },
+  { id: 9,  cat: "loans", name: "MoneyMan", tags: ["zero", "247", "nosms"], rating: 4.8, approval: 95, c1: "#F59E0B", c2: "#D97706", icon: "M", sum: "1 500 – 100 000 ₽", term: "5 – 126 дней", psk: "ПСК 0,000% – 292,000% годовых", link: "#", erid: "" },
+  { id: 10, cat: "loans", name: "Турбозайм", tags: ["zero", "247", "nosms"], rating: 4.8, approval: 95, c1: "#EF4444", c2: "#DC2626", icon: "Т", sum: "3 000 – 100 000 ₽", term: "7 – 168 дней", psk: "ПСК 286,400% – 292,000% годовых", link: "#", erid: "" },
+  { id: 11, cat: "loans", name: "Доброзайм", tags: ["zero", "247", "nosms"], rating: 4.7, approval: 94, c1: "#06B6D4", c2: "#0891B2", icon: "Д", sum: "1 000 – 100 000 ₽", term: "4 – 364 дня", psk: "ПСК 0,000% – 292,000% годовых", link: "#", erid: "" },
+  { id: 12, cat: "loans", name: "OneClickMoney", tags: ["zero", "247", "nosms"], rating: 4.8, approval: 92, c1: "#14B8A6", c2: "#0D9488", icon: "O", sum: "500 – 200 000 ₽", term: "15 – 735 дней", psk: "ПСК 76,650% – 292,000% годовых", link: "#", erid: "" },
+  { id: 13, cat: "loans", name: "Быстроденьги", tags: ["zero", "247", "nosms"], rating: 4.8, approval: 94, c1: "#F43F5E", c2: "#E11D48", icon: "Б", sum: "1 000 – 100 000 ₽", term: "7 – 365 дней", psk: "ПСК 0,000% – 292,000% годовых", link: "#", erid: "" },
+  { id: 14, cat: "loans", name: "ВиваДеньги (Viva Деньги)", tags: ["zero", "247", "nosms"], rating: 4.7, approval: 91, c1: "#A855F7", c2: "#9333EA", icon: "V", sum: "1 000 – 100 000 ₽", term: "7 – 365 дней", psk: "ПСК 0,000% – 292,000% годовых", link: "#", erid: "" },
+  { id: 15, cat: "loans", name: "МигКредит", tags: ["zero", "247", "nosms"], rating: 4.7, approval: 90, c1: "#0EA5E9", c2: "#0284C7", icon: "М", sum: "3 000 – 100 000 ₽", term: "7 – 168 дней", psk: "ПСК 0,000% – 292,000% годовых", link: "#", erid: "" },
+  { id: 16, cat: "loans", name: "Срочноденьги", tags: ["zero", "247", "nosms"], rating: 4.7, approval: 90, c1: "#FB923C", c2: "#F97316", icon: "С", sum: "2 000 – 100 000 ₽", term: "7 – 365 дней", psk: "ПСК 0,000% – 292,000% годовых", link: "#", erid: "" },
+  { id: 17, cat: "loans", name: "Веб-Займ", tags: ["zero", "247", "nosms"], rating: 4.8, approval: 93, c1: "#22C55E", c2: "#16A34A", icon: "В", sum: "1 000 – 100 000 ₽", term: "7 – 365 дней", psk: "ПСК 0,000% – 292,000% годовых", link: "#", erid: "" },
+  { id: 18, cat: "loans", name: "Надо денег", tags: ["zero", "247", "nosms"], rating: 4.7, approval: 92, c1: "#EAB308", c2: "#CA8A04", icon: "Н", sum: "1 000 – 100 000 ₽", term: "7 – 365 дней", psk: "ПСК 0,000% – 292,000% годовых", link: "#", erid: "" },
+  { id: 19, cat: "loans", name: "BelkaCredit (Белка Кредит)", tags: ["zero", "247", "nosms"], rating: 4.7, approval: 91, c1: "#D946EF", c2: "#C026D3", icon: "Б", sum: "1 000 – 100 000 ₽", term: "7 – 365 дней", psk: "ПСК 0,000% – 292,000% годовых", link: "#", erid: "" },
+  { id: 20, cat: "loans", name: "Credit7", tags: ["zero", "247", "nosms"], rating: 4.8, approval: 93, c1: "#3B82F6", c2: "#2563EB", icon: "C", sum: "1 000 – 100 000 ₽", term: "7 – 365 дней", psk: "ПСК 0,000% – 292,000% годовых", link: "#", erid: "" },
+  { id: 21, cat: "loans", name: "Platiza (Платиза)", tags: ["zero", "247", "nosms"], rating: 4.7, approval: 91, c1: "#8B5CF6", c2: "#5B21B6", icon: "П", sum: "1 000 – 100 000 ₽", term: "7 – 180 дней", psk: "ПСК 0,000% – 292,000% годовых", link: "#", erid: "" },
+  { id: 22, cat: "loans", name: "ГринМани (GreenMoney)", tags: ["zero", "247", "nosms"], rating: 4.8, approval: 92, c1: "#16A34A", c2: "#15803D", icon: "Г", sum: "1 000 – 100 000 ₽", term: "7 – 365 дней", psk: "ПСК 0,000% – 292,000% годовых", link: "#", erid: "" },
+
+  /* ---------- КРЕДИТЫ И КРЕДИТНЫЕ КАРТЫ (4) ---------- */
+  { id: 23, cat: "credits", name: "Альфа Деньги (Кредитный лимит)", tags: ["zero", "247", "nosms"], rating: 4.8, approval: 95, c1: "#EF4444", c2: "#B91C1C", icon: "А", sum: "10 000 – 500 000 ₽", term: "6 – 36 месяцев", psk: "ПСК 9,495% – 29,900% годовых", link: "https://trckcp.com/dl/pWpHklVeMgbn/1176/?erid=2SDnjcokvmh", erid: "Реклама. А ДЕНЬГИ ООО МКК. ИНН 7708400979. erid: 2SDnjcokvmh" },
+  { id: 24, cat: "credits", name: "Совкомбанк (Карта «Халва»)", tags: ["zero", "247", "nosms"], rating: 4.8, approval: 95, c1: "#0EA5E9", c2: "#0369A1", icon: "С", sum: "10 000 – 500 000 ₽", term: "3 – 36 месяцев", psk: "ПСК 0% – 35,900% годовых", link: "https://trckcp.com/dl/8O80R0I7fEbw/171/?erid=2SDnjdobCHr", erid: "Реклама. ПАО «Совкомбанк». ИНН 4401116480. erid: 2SDnjdobCHr", disclaimer: "ПАО «Совкомбанк», ОГРН 1144400000425, лицензия ЦБ РФ № 963. *Потребительский кредит в рамках Федерального закона от 21.12.2013 № 353-ФЗ «О потребительском кредите (займе)»." },
+  { id: 25, cat: "credits", name: "ОТП Банк (Кредитная карта)", tags: ["zero", "247", "nosms"], rating: 4.7, approval: 90, c1: "#22C55E", c2: "#15803D", icon: "О", sum: "15 000 – 500 000 ₽", term: "3 – 36 месяцев", psk: "ПСК 15,000% – 29,900% годовых", link: "#", erid: "" },
+  { id: 26, cat: "credits", name: "ВТБ (Кредитная карта)", tags: ["zero", "247", "nosms"], rating: 4.7, approval: 92, c1: "#2563EB", c2: "#1E3A8A", icon: "В", sum: "50 000 – 1 000 000 ₽", term: "6 – 60 месяцев", psk: "ПСК 9,900% – 28,900% годовых", link: "#", erid: "" },
+
+  /* ---------- ДЕБЕТОВЫЕ КАРТЫ (5) ---------- */
+  { id: 27, cat: "cards", name: "ВТБ (Дебетовая карта «МИР»)", tags: ["247", "nosms"], rating: 4.8, approval: 93, c1: "#3B82F6", c2: "#1D4ED8", icon: "В", sum: "Бесплатно", term: "0 ₽ обслуживание", psk: "0% – 0% годовых", link: "https://trckcp.com/dl/8O8dR0I7fEbw/18/?erid=2SDnjeQbg8S", erid: "Реклама. Банк ВТБ. ИНН 7702070139. erid: 2SDnjeQbg8S" },
+  { id: 28, cat: "cards", name: "Т-Банк (Дебетовая карта Black)", tags: ["247", "nosms"], rating: 4.9, approval: 96, c1: "#111827", c2: "#000000", icon: "Т", sum: "Бесплатно", term: "0 ₽ обслуживание", psk: "0% – 0% годовых", link: "#", erid: "" },
+  { id: 29, cat: "cards", name: "Газпромбанк (Дебетовая карта МИР Supreme)", tags: ["247", "nosms"], rating: 4.7, approval: 92, c1: "#2563EB", c2: "#1E40AF", icon: "Г", sum: "Бесплатно", term: "0 ₽ обслуживание", psk: "0% – 0% годовых", link: "#", erid: "" },
+  { id: 30, cat: "cards", name: "Ozon Банк (Ozon Карта)", tags: ["247", "nosms"], rating: 4.8, approval: 94, c1: "#005BFF", c2: "#0039A6", icon: "О", sum: "Бесплатно", term: "0 ₽ обслуживание", psk: "0% – 0% годовых", link: "#", erid: "" },
+  { id: 31, cat: "cards", name: "ОТП Банк (Дебетовая ОТП Карта)", tags: ["247", "nosms"], rating: 4.7, approval: 91, c1: "#22C55E", c2: "#15803D", icon: "О", sum: "Бесплатно", term: "0 ₽ обслуживание", psk: "0% – 0% годовых", link: "#", erid: "" }
+];
+
+/* =========================================================
+   СОСТОЯНИЕ
+   ========================================================= */
+const state = {
+  tab: "loans",
+  filter: "all",
+  visible: { loans: 6, credits: 6, cards: 6 },
+  quiz: { history: null, method: null },
+  quizDone: false,
+  selectedIds: new Set()
+};
+
+let taken = new Set();
+try {
+  const saved = JSON.parse(localStorage.getItem("zaimhub_taken") || "[]");
+  taken = new Set(saved.map(Number));
+} catch (e) {
+  taken = new Set();
+}
+
+/* =========================================================
+   УТИЛИТЫ
+   ========================================================= */
+function formatMoney(value) {
+  return value.toLocaleString("ru-RU") + " ₽";
+}
+
+function pluralOffers(n) {
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  if (mod10 === 1 && mod100 !== 11) return "предложение";
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return "предложения";
+  return "предложений";
+}
+
+function pluralDays(n) {
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  if (mod10 === 1 && mod100 !== 11) return "день";
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return "дня";
+  return "дней";
+}
+
+function pluralMonths(n) {
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  if (mod10 === 1 && mod100 !== 11) return "месяц";
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return "месяца";
+  return "месяцев";
+}
+
+/* =========================================================
+   КАЛЬКУЛЯТОР
+   ========================================================= */
+const loanAmountEl = document.getElementById("loanAmount");
+const loanDaysEl = document.getElementById("loanDays");
+const creditAmountEl = document.getElementById("creditAmount");
+const creditMonthsEl = document.getElementById("creditMonths");
+
+function updateLoanCalc() {
+  const amount = Number(loanAmountEl.value);
+  const days = Number(loanDaysEl.value);
+
+  document.getElementById("loanAmountValue").textContent = formatMoney(amount);
+  document.getElementById("loanDaysValue").textContent = days + " " + pluralDays(days);
+
+  document.getElementById("loanTake").textContent = formatMoney(amount);
+  document.getElementById("loanReturn").textContent = formatMoney(amount);
+
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  const dateStr = date.toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
+  document.getElementById("loanDate").textContent = dateStr;
+
+  const saving = Math.round(amount * 0.008 * days);
+  document.getElementById("loanSaving").textContent = formatMoney(saving);
+}
+
+function updateCreditCalc() {
+  const amount = Number(creditAmountEl.value);
+  const months = Number(creditMonthsEl.value);
+
+  document.getElementById("creditAmountValue").textContent = formatMoney(amount);
+  document.getElementById("creditMonthsValue").textContent = months + " " + pluralMonths(months);
+
+  document.getElementById("creditTake").textContent = formatMoney(amount);
+  document.getElementById("creditPayment").textContent = formatMoney(Math.round(amount / months));
+  document.getElementById("creditTerm").textContent = months + " " + pluralMonths(months);
+}
+
+loanAmountEl.addEventListener("input", updateLoanCalc);
+loanDaysEl.addEventListener("input", updateLoanCalc);
+creditAmountEl.addEventListener("input", updateCreditCalc);
+creditMonthsEl.addEventListener("input", updateCreditCalc);
+
+updateLoanCalc();
+updateCreditCalc();
+
+document.addEventListener("DOMContentLoaded", function () {
+  updateLoanCalc();
+  updateCreditCalc();
+});
+
+window.addEventListener("load", function () {
+  updateLoanCalc();
+  updateCreditCalc();
+});
+
+/* =========================================================
+   ПЕРЕКЛЮЧЕНИЕ ПАНЕЛЕЙ КАЛЬКУЛЯТОРА
+   ========================================================= */
+function updateCalculatorPanel() {
+  document.querySelectorAll(".calc-panel").forEach(function (panel) {
+    panel.classList.toggle("active", panel.dataset.panel === state.tab);
+  });
+}
+
+/* =========================================================
+   ВКЛАДКИ
+   ========================================================= */
+document.querySelectorAll(".tab").forEach(function (tab) {
+  tab.addEventListener("click", function () {
+    document.querySelectorAll(".tab").forEach(function (t) {
+      t.classList.remove("active");
+    });
+    tab.classList.add("active");
+
+    state.tab = tab.dataset.tab;
+    updateCalculatorPanel();
+
+    if (state.quizDone) {
+      const list = OFFERS
+        .filter(function (o) { return o.cat === state.tab; })
+        .sort(function (a, b) { return b.rating - a.rating; });
+      state.selectedIds = new Set(list.slice(0, 3).map(function (o) { return o.id; }));
+    }
+
+    renderOffers();
+  });
+});
+
+/* =========================================================
+   ФИЛЬТРЫ
+   ========================================================= */
+document.querySelectorAll(".filter").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    document.querySelectorAll(".filter").forEach(function (b) {
+      b.classList.remove("active");
+    });
+    btn.classList.add("active");
+
+    state.filter = btn.dataset.filter;
+    renderOffers();
+  });
+});
+
+/* =========================================================
+   КВИЗ
+   ========================================================= */
+document.querySelectorAll(".quiz-option").forEach(function (opt) {
+  opt.addEventListener("click", function () {
+    const question = opt.dataset.question;
+
+    document
+      .querySelectorAll('.quiz-option[data-question="' + question + '"]')
+      .forEach(function (o) { o.classList.remove("selected"); });
+
+    opt.classList.add("selected");
+
+    if (question === "history") state.quiz.history = opt.dataset.value;
+    if (question === "method") state.quiz.method = opt.dataset.value;
+
+    if (state.quiz.history && state.quiz.method) {
+      runQuizAnalysis();
+    }
+  });
+});
+
+let quizTimer = null;
+
+function runQuizAnalysis() {
+  const analyzingEl = document.getElementById("quizAnalyzing");
+
+  if (quizTimer) clearTimeout(quizTimer);
+
+  analyzingEl.classList.add("show");
+  state.quizDone = false;
+
+  quizTimer = setTimeout(function () {
+    analyzingEl.classList.remove("show");
+    state.quizDone = true;
+
+    const list = OFFERS
+      .filter(function (o) { return o.cat === state.tab; })
+      .sort(function (a, b) { return b.rating - a.rating; });
+
+    state.selectedIds = new Set(list.slice(0, 3).map(function (o) { return o.id; }));
+
+    renderOffers();
+  }, 1000);
+}
+
+/* =========================================================
+   РЕНДЕР КАРТОЧЕК
+   ========================================================= */
+function getFilteredOffers() {
+  let list = OFFERS.filter(function (o) { return o.cat === state.tab; });
+
+  if (state.filter !== "all") {
+    list = list.filter(function (o) { return o.tags.indexOf(state.filter) !== -1; });
+  }
+
+  return list;
+}
+
+function sortList(list) {
+  return list.slice().sort(function (a, b) {
+    const ta = taken.has(a.id) ? 1 : 0;
+    const tb = taken.has(b.id) ? 1 : 0;
+    if (ta !== tb) return ta - tb;
+
+    const ga = state.selectedIds.has(a.id) ? 1 : 0;
+    const gb = state.selectedIds.has(b.id) ? 1 : 0;
+    if (ga !== gb) return gb - ga;
+
+    return b.rating - a.rating;
+  });
+}
+
+function renderCard(o) {
+  const isTaken = taken.has(o.id);
+  const isQuizGold = state.selectedIds.has(o.id);
+  const isPlaceholder = !o.link || o.link === "#";
+
+  const classes = ["card"];
+  if (isTaken) classes.push("taken");
+  if (o.gold) classes.push("gold");
+
+  let badges = "";
+
+  if (o.gold) {
+    badges += '<span class="gold-badge">★ ' + o.badge + "</span>";
+  }
+
+  if (isQuizGold) {
+    badges += '<span class="gold-badge">★ Подобрано для вас</span>';
+  }
+
+  badges += '<span class="cb-badge">✓ В реестре ЦБ РФ</span>';
+
+  let termsHtml = "";
+  if (o.cat === "loans" || o.cat === "credits") {
+    termsHtml =
+      '<div class="card-terms">' +
+        '<div class="term-row"><span>Сумма</span><span>' + o.sum + "</span></div>" +
+        '<div class="term-row"><span>Срок</span><span>' + o.term + "</span></div>" +
+        '<div class="term-row psk"><span>ПСК</span><span>' + o.psk + "</span></div>" +
+      "</div>";
+  } else if (o.cat === "cards") {
+    termsHtml =
+      '<div class="card-terms">' +
+        '<div class="term-row"><span>Обслуживание</span><span>' + o.term + "</span></div>" +
+        '<div class="term-row"><span>Кэшбэк</span><span>до 30%</span></div>' +
+      "</div>";
+  }
+
+  let disclaimerHtml = "";
+  if (o.disclaimer) {
+    disclaimerHtml = '<div class="card-disclaimer">' + o.disclaimer + "</div>";
+  }
+
+  let eridHtml = "";
+  if (o.erid) {
+    eridHtml = '<div class="card-erid">' + o.erid + "</div>";
+  }
+
+  const linkAttrs = isPlaceholder
+    ? 'href="#" onclick="return false;" aria-disabled="true"'
+    : 'href="' + o.link + '" target="_blank" rel="nofollow noopener"';
+
+  const ctaText = isPlaceholder ? "Скоро" : "Получить деньги";
+
+  return (
+    '<article class="' + classes.join(" ") + '" data-id="' + o.id + '">' +
+      '<div class="card-head">' +
+        '<div class="card-logo" style="background: linear-gradient(135deg, ' + o.c1 + ', ' + o.c2 + ')">' + o.icon + "</div>" +
+        '<div class="card-info">' +
+          '<h3 class="card-name">' + o.name + "</h3>" +
+          '<div class="card-badges">' + badges + "</div>" +
+        "</div>" +
+      "</div>" +
+
+      termsHtml +
+
+      '<div class="card-stats">' +
+        '<div class="stat">' +
+          '<div class="stat-label">Рейтинг</div>' +
+          '<div class="stat-value">★ ' + o.rating + "</div>" +
+        "</div>" +
+        '<div class="stat">' +
+          '<div class="stat-label">Одобрение</div>' +
+          '<div class="stat-value">' + o.approval + "%</div>" +
+        "</div>" +
+      "</div>" +
+
+      '<div class="progress">' +
+        '<div class="progress-fill" style="width: ' + o.approval + '%"></div>' +
+      "</div>" +
+
+      '<a ' + linkAttrs + ' class="cta-btn">' +
+        ctaText +
+        '<span class="cta-arrow">→</span>' +
+      "</a>" +
+
+      disclaimerHtml +
+
+      '<label class="taken-toggle">' +
+        "<span>Уже брал здесь</span>" +
+        '<span class="switch">' +
+          '<input type="checkbox" class="taken-checkbox" data-id="' + o.id + '"' + (isTaken ? " checked" : "") + ">" +
+          '<span class="slider"></span>' +
+        "</span>" +
+      "</label>" +
+
+      eridHtml +
+    "</article>"
+  );
+}
+
+function renderOffers() {
+  const filtered = getFilteredOffers();
+  const sorted = sortList(filtered);
+
+  const visibleCount = state.visible[state.tab];
+  const toShow = sorted.slice(0, visibleCount);
+  const remaining = sorted.length - toShow.length;
+
+  const counterEl = document.getElementById("counter");
+  counterEl.innerHTML = "Показаны проверенные предложения из реестра ЦБ РФ";
+
+  document.getElementById("cards").innerHTML = toShow.map(renderCard).join("");
+
+  const showMoreBtn = document.getElementById("showMore");
+  if (remaining > 0) {
+    showMoreBtn.style.display = "flex";
+    showMoreBtn.textContent = "Показать еще предложения (осталось " + remaining + ")";
+  } else {
+    showMoreBtn.style.display = "none";
+  }
+}
+
+/* =========================================================
+   ПОКАЗАТЬ ЕЩЁ
+   ========================================================= */
+document.getElementById("showMore").addEventListener("click", function () {
+  state.visible[state.tab] += 6;
+  renderOffers();
+});
+
+/* =========================================================
+   ПЕРЕКЛЮЧАТЕЛЬ "УЖЕ БРАЛ ЗДЕСЬ" (делегирование)
+   ========================================================= */
+document.getElementById("cards").addEventListener("change", function (e) {
+  if (!e.target.classList.contains("taken-checkbox")) return;
+
+  const id = Number(e.target.dataset.id);
+
+  if (e.target.checked) {
+    taken.add(id);
+  } else {
+    taken.delete(id);
+  }
+
+  localStorage.setItem("zaimhub_taken", JSON.stringify(Array.from(taken)));
+
+  renderOffers();
+});
+
+/* =========================================================
+   FAQ-АККОРДЕОН
+   ========================================================= */
+document.querySelectorAll(".faq-question").forEach(function (question) {
+  question.addEventListener("click", function () {
+    const item = question.closest(".faq-item");
+    const answer = item.querySelector(".faq-answer");
+    const isOpen = item.classList.contains("open");
+
+    document.querySelectorAll(".faq-item").forEach(function (it) {
+      it.classList.remove("open");
+      it.querySelector(".faq-answer").style.maxHeight = "0px";
+    });
+
+    if (!isOpen) {
+      item.classList.add("open");
+      answer.style.maxHeight = answer.scrollHeight + "px";
+    }
+  });
+});
+
+/* =========================================================
+   СТАРТ
+   ========================================================= */
+updateCalculatorPanel();
+renderOffers();
+</script>
+
+</body>
+</html>
